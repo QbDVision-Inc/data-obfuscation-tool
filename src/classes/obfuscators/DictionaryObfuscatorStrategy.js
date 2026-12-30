@@ -18,7 +18,8 @@ export class DictionaryObfuscatorStrategy extends WordObfuscatorStrategy {
         const randomFourLetterWord = fourLetterWords[Math.floor(Math.random() * fourLetterWords.length)];
         word += randomFourLetterWord[0].toUpperCase() + randomFourLetterWord.slice(1);
       }
-      wordsArray.push(word);
+      // A longer word may not fit in the column it came from.
+      wordsArray.push(word.slice(0, value.length));
     }
     const randomIndex = Math.floor(Math.random() * wordsArray.length);
     let word = wordsArray[randomIndex];
